@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad Course Materials</title>
+    <style>
+        :root {
+            --primary: #f8f0e5;
+            --secondary: #eadbc8;
+            --accent: #dac0a3;
+            --text: #5c4b37;
+            --highlight: #b0926a;
+            --shadow: rgba(92, 75, 55, 0.1);
+            --success: #a8c0a9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23eadbc8' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent), var(--highlight));
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--accent);
+        }
+        
+        h1 {
+            color: var(--text);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            color: var(--highlight);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: var(--highlight);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .material-card {
+            background-color: var(--secondary);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--accent);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .material-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .material-title {
+            font-size: 1.6rem;
+            color: var(--text);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .material-description {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--accent);
+            color: var(--highlight);
+            font-size: 0.9rem;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: 50px;
+            right: -50px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .decoration-2 {
+            bottom: 50px;
+            left: -50px;
+            background-color: var(--highlight);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+        
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+            max-width: 500px;
+            width: 90%;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+        
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .popup-title {
+            font-size: 1.5rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        .close-popup {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 5px;
+        }
+        
+        .popup-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .popup-item {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .popup-item:hover {
+            background-color: var(--accent);
+        }
+        
+        .popup-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .popup-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <header>
+            <a href="file:///C:/Users/Admin/OneDrive/Desktop/1.html" class="back-button">← Back to Subjects</a>
+            <h1>Notepad Course Materials</h1>
+            <p class="subtitle">All learning resources for Notepad course</p>
+        </header>
+        
+        <div class="materials-grid">
+            <a href="file:///C:/Users/Admin/OneDrive/Desktop/Syllabus%20of%20Note%20Pad.html" class="material-card">
+                <div class="material-icon">📚</div>
+                <div class="material-title">Notepad Syllabus</div>
+                <div class="material-description">Complete course outline and learning objectives with detailed module breakdown</div>
+            </a>
+            
+            <a href="file:///C:/Users/Admin/OneDrive/Desktop/Days%20Wise_(Notepad).html" class="material-card">
+                <div class="material-icon">📅</div>
+                <div class="material-title">3 Days Course</div>
+                <div class="material-description">Day-wise course structure and schedule with detailed learning path</div>
+            </a>
+            
+            <div class="material-card" id="assignments-card">
+                <div class="material-icon">📋</div>
+                <div class="material-title">Assignments</div>
+                <div class="material-description">Practical assignments for hands-on learning and skill development</div>
+            </div>
+        </div>
+        
+        <!-- Popup for Assignments -->
+        <div class="popup-overlay" id="assignmentsPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <div class="popup-title">Select Assignment</div>
+                    <button class="close-popup" id="closePopup">✕</button>
+                </div>
+                <ul class="popup-list">
+                    <li class="popup-item" data-link="file:///C:/Users/Admin/OneDrive/Desktop/Notepad%20(Assignement%201).html">
+                        Notepad (Assignment 1)
+                    </li>
+                    <li class="popup-item" data-link="file:///C:/Users/Admin/OneDrive/Desktop/Notepad%20(Assignement%202).html">
+                        Notepad (Assignment 2)
+                    </li>
+                    <li class="popup-item" data-link="file:///C:/Users/Admin/OneDrive/Desktop/Notepad%20(Assignement%203).html">
+                        Notepad (Assignment 3)
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Notepad Course Materials • Aesthetic & Cozy Theme</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get elements
+        const assignmentsCard = document.getElementById('assignments-card');
+        const assignmentsPopup = document.getElementById('assignmentsPopup');
+        const closePopup = document.getElementById('closePopup');
+        const popupItems = document.querySelectorAll('.popup-item');
+        
+        // Show popup when assignments card is clicked
+        assignmentsCard.addEventListener('click', function() {
+            assignmentsPopup.classList.add('active');
+        });
+        
+        // Close popup when close button is clicked
+        closePopup.addEventListener('click', function() {
+            assignmentsPopup.classList.remove('active');
+        });
+        
+        // Close popup when clicking outside the content
+        assignmentsPopup.addEventListener('click', function(e) {
+            if (e.target === assignmentsPopup) {
+                assignmentsPopup.classList.remove('active');
+            }
+        });
+        
+        // Redirect to assignment when popup item is clicked
+        popupItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const link = this.getAttribute('data-link');
+                window.location.href = link;
+            });
+        });
+    </script>
+</body>
+</html>
